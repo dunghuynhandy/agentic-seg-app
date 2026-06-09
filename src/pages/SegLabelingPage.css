@@ -1,0 +1,103 @@
+
+.seg-status-done   { color: #4ade80; font-weight: 700; font-size: 0.78rem; }
+.seg-status-skip   { color: #fbbf24; font-weight: 700; font-size: 0.78rem; }
+.seg-status-undone { color: #ffffff; font-weight: 700; font-size: 0.78rem; opacity: 0.6; }
+.seg-status-defer  { color: #c084fc; font-weight: 700; font-size: 0.78rem; }
+
+/* ── Compact header with inline query (scoped to avoid ControlPanel.css clash) */
+.seg-panel-header {
+  display: flex;
+  border-bottom: 1px solid rgba(255,255,255,.06);
+  background: #0d1424;
+  flex-shrink: 0;
+}
+
+.seg-panel-batch {
+  font-weight: 700;
+  color: #ffffff;
+  white-space: nowrap;
+  flex-shrink: 0;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+
+.seg-panel-query {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #ffffff;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+}
+
+/* ── Stat pills ─────────────────────────────────────────────────────── */
+.stat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.stat-pill .stat-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #ffffff;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+
+.stat-pill .stat-muted {
+  color: #ffffff;
+  font-weight: 400;
+  opacity: 0.5;
+}
+
+/* ── Extra-small button ─────────────────────────────────────────────── */
+.btn-xs {
+  padding: 1px 7px;
+  font-size: 0.72rem;
+  border-radius: 4px;
+  line-height: 1.5;
+}
+
+/* ── Control panel: full height, independently scrollable ────────── */
+.labeling-page .control-panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow-y: auto;        /* panel scrolls independently */
+  overflow-x: hidden;
+  background: #0d1424;
+  padding: 0;
+  gap: 0;
+  border-left: 1px solid #1e293b;
+  box-shadow: none;
+  scrollbar-width: thin;
+  scrollbar-color: #334155 transparent;
+}
+
+/* Make every panel-card dark so white text is readable */
+.labeling-page .control-panel .panel-card {
+  flex-shrink: 0;
+  padding: 6px 12px;
+  background: #0d1424;
+  border-radius: 0;
+  box-shadow: none;
+  border-bottom: 1px solid #1e293b;
+  color: #ffffff;
+}
+
+/* Mask list: natural height, not flex-expanded */
+.control-panel .seg-mask-list-panel {
+  flex-shrink: 0;
+}
+
+/* Mask grid: no height cap — panel scrolls as a whole */
+.control-panel .seg-mask-grid {
+  max-height: none;
+  overflow-y: visible;
+  flex: none;
+}

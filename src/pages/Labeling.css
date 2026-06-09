@@ -1,0 +1,36 @@
+.labeling-page {
+  background: #f5f6f8;
+  height: calc(100vh - 56px); /* subtract navbar height */
+  overflow: hidden;
+  display: flex;
+}
+
+.labeling-page > .row {
+  flex: 1;
+  overflow: hidden;
+  height: 100%;
+}
+
+/* Left image column: scrollable */
+.labeling-page__main {
+  background: #f5f6f8;
+  padding: 1rem 0;
+  height: 100%;
+  overflow-y: auto;
+}
+
+/* Right panel column: fixed height, lets panel scroll inside */
+.labeling-page > .row > .col-4 {
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.labeling-page__overlay {
+  background: rgba(245, 246, 248, 0.92);
+}
+
+.labeling-page .text-muted {
+  color: #6b7280;
+}

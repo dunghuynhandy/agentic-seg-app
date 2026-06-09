@@ -1,0 +1,11 @@
+.feedback-filters .form-control-sm,
+.feedback-filters .form-select-sm {
+  min-width: 120px;
+}
+
+.feedback-comment-cell {
+  max-height: 120px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  font-size: 0.9rem;
+}

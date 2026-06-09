@@ -1,0 +1,159 @@
+.login-page {
+  min-height: 100vh;
+  background: #0D293B;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 380px;
+  background: #0d1526;
+  border: 1.5px solid #1e293b;
+  border-radius: 16px;
+  padding: 40px 36px;
+  box-shadow: 0 24px 60px rgba(0,0,0,.5);
+}
+
+/* ── Brand ─────────────────────────────────────── */
+.login-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.login-brand-icon {
+  font-size: 1.6rem;
+  color: #3b82f6;
+  line-height: 1;
+}
+
+.login-brand-name {
+  font-size: 1rem;
+  font-weight: 800;
+  color: #f8fafc;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+/* ── Heading ───────────────────────────────────── */
+.login-title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #f1f5f9;
+  margin: 0 0 4px;
+  letter-spacing: -.02em;
+}
+
+.login-sub {
+  font-size: 0.82rem;
+  color: #475569;
+  margin: 0 0 28px;
+}
+
+/* ── Form ──────────────────────────────────────── */
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.login-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.login-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+
+.login-input {
+  background: #0a1020;
+  border: 1.5px solid #1e293b;
+  border-radius: 8px;
+  color: #f1f5f9;
+  font-size: 0.92rem;
+  padding: 9px 12px;
+  outline: none;
+  transition: border-color .15s ease;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.login-input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37,99,235,.15);
+}
+
+.login-input option {
+  background: #0d1526;
+  color: #f1f5f9;
+}
+
+/* ── Remember me ───────────────────────────────── */
+.login-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  color: #64748b;
+  cursor: pointer;
+  user-select: none;
+}
+
+.login-check input[type="checkbox"] {
+  accent-color: #2563eb;
+  width: 15px;
+  height: 15px;
+  cursor: pointer;
+}
+
+/* ── Error ─────────────────────────────────────── */
+.login-error {
+  background: rgba(239,68,68,.1);
+  border: 1px solid rgba(239,68,68,.3);
+  border-radius: 8px;
+  color: #f87171;
+  font-size: 0.82rem;
+  padding: 8px 12px;
+}
+
+/* ── Submit button ─────────────────────────────── */
+.login-btn {
+  background: #2563eb;
+  border: none;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 11px;
+  cursor: pointer;
+  transition: background .15s ease, transform .1s ease;
+  margin-top: 4px;
+}
+
+.login-btn:hover  { background: #1d4ed8; }
+.login-btn:active { transform: scale(.98); }
+
+/* ── Toggle link ───────────────────────────────── */
+.login-toggle {
+  background: none;
+  border: none;
+  color: #3b82f6;
+  font-size: 0.82rem;
+  cursor: pointer;
+  text-align: center;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.login-toggle:hover { color: #60a5fa; }

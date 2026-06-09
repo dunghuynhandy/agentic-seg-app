@@ -1,0 +1,408 @@
+/* ── Page shell ───────────────────────────────────────────────────────── */
+.sbl-page {
+  min-height: 100vh;
+  background: #0D293B;
+  color: #e2e8f0;
+  padding: 32px 40px;
+  box-sizing: border-box;
+}
+
+/* ── Header ───────────────────────────────────────────────────────────── */
+.sbl-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+}
+
+.sbl-title {
+  font-size: 1.9rem;
+  font-weight: 800;
+  color: #f8fafc;
+  margin: 0;
+  letter-spacing: -.02em;
+}
+
+.sbl-subtitle {
+  font-size: 0.85rem;
+  color: #64748b;
+  margin: 2px 0 0;
+}
+
+/* ── Overview (ring + stats) ──────────────────────────────────────────── */
+.sbl-overview {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.sbl-ring-wrap {
+  position: relative;
+  width: 72px;
+  height: 72px;
+  flex-shrink: 0;
+}
+
+.sbl-ring {
+  width: 72px;
+  height: 72px;
+  transform: rotate(-90deg);
+}
+
+.sbl-ring-bg   { fill: none; stroke: #1e293b; stroke-width: 3.8; }
+.sbl-ring-fill {
+  fill: none;
+  stroke: #22c55e;
+  stroke-width: 3.8;
+  stroke-linecap: round;
+  transition: stroke-dasharray .5s ease;
+}
+
+.sbl-ring-label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #22c55e;
+}
+
+.sbl-stats {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.sbl-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+}
+
+.sbl-stat-value {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #f1f5f9;
+}
+
+.sbl-stat-label {
+  font-size: 0.65rem;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+}
+
+.sbl-stat.stat-done   .sbl-stat-value { color: #4ade80; }
+.sbl-stat.stat-skip   .sbl-stat-value { color: #fbbf24; }
+.sbl-stat.stat-undone .sbl-stat-value { color: #f87171; }
+
+/* ── Toolbar ──────────────────────────────────────────────────────────── */
+.sbl-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.sbl-filters {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.sbl-filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  border: 1.5px solid #1e293b;
+  background: transparent;
+  color: #94a3b8;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .15s ease;
+}
+
+.sbl-filter-btn:hover {
+  border-color: #334155;
+  color: #f1f5f9;
+}
+
+.sbl-filter-btn.active {
+  background: #1e40af;
+  border-color: #2563eb;
+  color: #fff;
+}
+
+.sbl-filter-count {
+  background: rgba(255,255,255,.12);
+  border-radius: 999px;
+  padding: 0 7px;
+  font-size: 0.7rem;
+}
+
+/* ── Pager ────────────────────────────────────────────────────────────── */
+.sbl-pager {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sbl-pager-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  border: 1.5px solid #1e293b;
+  background: transparent;
+  color: #94a3b8;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all .12s;
+}
+.sbl-pager-btn:disabled { opacity: .3; cursor: default; }
+.sbl-pager-btn:not(:disabled):hover { background: #1e293b; color: #f1f5f9; }
+
+.sbl-pager-info {
+  font-size: 0.78rem;
+  color: #64748b;
+  min-width: 50px;
+  text-align: center;
+}
+
+/* ── Batch grid ───────────────────────────────────────────────────────── */
+.sbl-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.sbl-empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 60px 0;
+  color: #475569;
+  font-size: 0.9rem;
+}
+
+/* ── Batch card ───────────────────────────────────────────────────────── */
+.sbl-card {
+  background: #0d1526;
+  border: 1.5px solid #1e293b;
+  border-radius: 12px;
+  padding: 16px;
+  cursor: pointer;
+  transition: border-color .15s ease, transform .12s ease, box-shadow .15s ease;
+  user-select: none;
+}
+
+.sbl-card:hover {
+  border-color: #334155;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0,0,0,.35);
+}
+
+.sbl-card--done {
+  border-color: #166534;
+  background: #052e16;
+}
+
+.sbl-card--done:hover {
+  border-color: #16a34a;
+}
+
+.sbl-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.sbl-card-id {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #f1f5f9;
+  letter-spacing: -.01em;
+}
+
+.sbl-done-badge {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #4ade80;
+  background: rgba(74,222,128,.12);
+  border-radius: 999px;
+  padding: 2px 8px;
+  letter-spacing: .04em;
+}
+
+/* ── Count chips ──────────────────────────────────────────────────────── */
+.sbl-card-counts {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.sbl-count {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  background: #0f1f36;
+  border-radius: 8px;
+  padding: 6px 4px;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.sbl-count small {
+  font-size: 0.58rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  margin-top: 1px;
+}
+
+.sbl-count.done   { color: #4ade80; }
+.sbl-count.skip   { color: #fbbf24; }
+.sbl-count.undone { color: #94a3b8; }
+
+.sbl-count.done   small { color: #16a34a; }
+.sbl-count.skip   small { color: #d97706; }
+.sbl-count.undone small { color: #475569; }
+
+/* ── Progress bar ─────────────────────────────────────────────────────── */
+.sbl-card-bar {
+  height: 5px;
+  background: #1e293b;
+  border-radius: 999px;
+  overflow: hidden;
+  display: flex;
+}
+
+.sbl-bar-fill {
+  height: 100%;
+  transition: width .4s ease;
+}
+
+.sbl-bar-fill.done { background: #22c55e; }
+.sbl-bar-fill.skip { background: #f59e0b; }
+
+/* ── Responsive ───────────────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .sbl-page { padding: 20px 16px; }
+  .sbl-overview { flex-direction: column; align-items: flex-start; }
+  .sbl-grid { grid-template-columns: 1fr 1fr; }
+}
+
+/* ── Tags ─────────────────────────────────────────────────────────────── */
+.sbl-tags-wrap {
+  margin-top: 10px;
+  border-top: 1px solid #1e293b;
+  padding-top: 8px;
+}
+
+.sbl-react-tags { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+
+.sbl-tags-selected { display: flex; flex-wrap: wrap; gap: 4px; }
+
+.sbl-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #1e3a5f;
+  color: #93c5fd;
+  border-radius: 999px;
+  padding: 2px 10px 2px 10px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  border: 1px solid #2563eb44;
+}
+
+.sbl-tag-remove {
+  background: none;
+  border: none;
+  color: #60a5fa;
+  cursor: pointer;
+  font-size: 0.9rem;
+  line-height: 1;
+  padding: 0;
+  margin-left: 2px;
+  opacity: 0.7;
+}
+.sbl-tag-remove:hover { opacity: 1; color: #f87171; }
+
+.sbl-tag-input-wrap { display: inline-flex; }
+
+.sbl-tag-input-field {
+  background: transparent;
+  border: none;
+  border-bottom: 1px dashed #334155;
+  color: #cbd5e1;
+  font-size: 0.75rem;
+  outline: none;
+  padding: 2px 4px;
+  width: 90px;
+}
+.sbl-tag-input-field::placeholder { color: #475569; }
+.sbl-tag-input-field:focus { border-bottom-color: #2563eb; }
+
+.sbl-tag-suggestions {
+  position: absolute;
+  z-index: 100;
+  background: #0f172a;
+  border: 1px solid #1e293b;
+  border-radius: 6px;
+  padding: 4px 0;
+  min-width: 120px;
+  box-shadow: 0 8px 24px rgba(0,0,0,.5);
+}
+
+.sbl-tag-suggestions ul { list-style: none; margin: 0; padding: 0; }
+.sbl-tag-suggestions li {
+  padding: 5px 12px;
+  font-size: 0.78rem;
+  color: #94a3b8;
+  cursor: pointer;
+}
+.sbl-tag-suggestion-active { background: #1e293b; color: #f1f5f9; }
+
+/* ── Label button ──────────────────────────────────────────────────────── */
+.sbl-label-btn {
+  width: 100%;
+  margin-bottom: 10px;
+  padding: 7px 0;
+  border-radius: 8px;
+  border: 1.5px solid #2563eb;
+  background: #1e3a5f;
+  color: #93c5fd;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  cursor: pointer;
+  transition: background .12s ease, border-color .12s ease, color .12s ease;
+}
+
+.sbl-label-btn:hover {
+  background: #2563eb;
+  color: #fff;
+  border-color: #3b82f6;
+}
+
+.sbl-card--done .sbl-label-btn {
+  border-color: #16a34a;
+  background: #052e16;
+  color: #4ade80;
+}
+
+.sbl-card--done .sbl-label-btn:hover {
+  background: #16a34a;
+  color: #fff;
+}

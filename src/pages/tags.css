@@ -1,0 +1,107 @@
+/* WRAPPER → keep everything in one horizontal line */
+.ReactTags__tags {
+  display: flex !important;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 4px 0;
+  position: relative;
+}
+
+/* EACH TAG PILL */
+.ReactTags__tag {
+  background: white !important;
+  color: #0078ff !important;
+  border-radius: 20px !important;
+  padding: 4px 10px;
+  font-size: 13px;
+  font-weight: 600;
+  display: inline-flex !important;
+  align-items: center;
+  border: 1px solid #0078ff;
+  flex-shrink: 0;
+}
+
+/* DELETE BUTTON (THE CROSS) */
+.ReactTags__remove {
+  margin-left: 6px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #0078ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+/* CROSS ICON (this was missing!) */
+.ReactTags__remove::after {
+  content: "✕";
+  color: white;
+  font-size: 11px;
+  line-height: 1;
+}
+
+/* TAG INPUT FIELD */
+.ReactTags__tagInputField {
+  padding: 6px 10px !important;
+  border: 1px solid #ccc !important;
+  border-radius: 6px !important;
+  min-width: 140px;
+  outline: none;
+  font-size: 13px;
+  flex-shrink: 0;
+  caret-color: black;
+}
+
+/* Remove ugly original border wrapper */
+.ReactTags__tagInput {
+  width: 100%;
+  flex-basis: 100%;
+  margin-top: 6px;
+}
+
+/* CONTAINER FOR SUGGESTIONS */
+.ReactTags__suggestions {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 9999;
+  width: 200px;
+}
+
+/* LIST BOX */
+.ReactTags__suggestions ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  max-height: 180px;
+  overflow-y: auto;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* SUGGESTION ITEM */
+.ReactTags__suggestions li {
+  padding: 6px 10px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* HIGHLIGHT ON HOVER */
+.ReactTags__suggestions li:hover {
+  background: #f0f7ff;
+}
+
+/* ACTIVE (KEYBOARD NAVIGATION) */
+.ReactTags__suggestions li.ReactTags__activeSuggestion {
+  background: #0078ff;
+  color: white;
+}
+
+.ReactTags__tagInputField:focus {
+  outline: none !important;
+}
